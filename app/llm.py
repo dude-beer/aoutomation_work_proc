@@ -13,3 +13,14 @@ def ask(promt: str, system: str = "Ты полезный ассистент.")->
     )
     
     return response["message"]["content"]
+
+def chat(messages: list, tools: list | None = None):
+    """Один шаг диалога с полной историей. Возвращает сообщение модели"""
+    #tools: список python- функций, Ollama савма превратит их в описание для модели
+    response = ollama.chat(
+        model=MODEL,
+        messages=messages,
+        tools=tools
+    )
+    
+    return response.message
